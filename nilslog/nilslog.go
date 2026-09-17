@@ -1,44 +1,29 @@
-// Package nilslog creates a disabled slog.Logger that never logs anything.
+// Package nilslog creates a [slog.Logger] that does nothing.
+//
+// Deprecated: use slog.New(slog.DiscardHandler). See [New] and [NewIfNil].
 package nilslog
 
 import (
-	"context"
 	"log/slog"
 )
 
-type nilSlogHandler struct{}
-
-// Enabled implements slog.Handler by always returning false.
-func (n *nilSlogHandler) Enabled(context.Context, slog.Level) bool {
-	return false
-}
-
-// Handle should never be called: Enabled() always returns false.
-func (n *nilSlogHandler) Handle(context.Context, slog.Record) error {
-	panic("BUG: must not be called: Enabled() is false")
-}
-
-// WithAttrs implements slog.Handler by returning the same handler that does nothing.
-func (n *nilSlogHandler) WithAttrs(attrs []slog.Attr) slog.Handler {
-	return n
-}
-
-// WithGroup implements slog.Handler by returning the same handler that does nothing.
-func (n *nilSlogHandler) WithGroup(name string) slog.Handler {
-	return n
-}
-
-var nilLogger *slog.Logger = slog.New(&nilSlogHandler{})
-
-// New returns a new *slog.Logger that never logs.
+// New returns a *slog.Logger that does nothing, using [slog.DiscardHandler].
+//
+// The standard library slog package was introduced in Go 1.21 (2023-08), and DiscardHandler was
+// not added until Go 1.24 (2025-02). Now that is exists, this function is deprecated.
+//
+// Deprecated: use slog.New(slog.DiscardHandler).
 func New() *slog.Logger {
-	return nilLogger
+	return slog.New(slog.DiscardHandler)
 }
 
-// NewIfNil returns logger if it is not nil, or calls New() if it is nil.
+// NewIfNil returns logger if it is not nil, or [New] if it is nil. Now that Go 1.24 includes
+// [slog.DiscardHandler], callers should inline this function and remove the dependency.
+//
+// Deprecated: Inline this function.
 func NewIfNil(logger *slog.Logger) *slog.Logger {
 	if logger != nil {
 		return logger
 	}
-	return New()
+	return slog.New(slog.DiscardHandler)
 }

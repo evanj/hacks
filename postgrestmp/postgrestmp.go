@@ -11,14 +11,13 @@ import (
 
 	"log/slog"
 
-	"github.com/evanj/hacks/nilslog"
 	"github.com/evanj/hacks/postgrestest"
 )
 
 const psqlBinName = "psql"
 
 func startPostgresAndPSQL(listenOnLocalhost bool, verbose bool, insecureGlobalPort int, dir string) {
-	logger := nilslog.New()
+	logger := slog.New(slog.DiscardHandler)
 	if verbose {
 		logger = slog.Default()
 	}

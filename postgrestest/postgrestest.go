@@ -25,7 +25,6 @@ import (
 	"log/slog"
 	"slices"
 
-	"github.com/evanj/hacks/nilslog"
 	"github.com/jackc/pgx/v5"
 )
 
@@ -126,7 +125,9 @@ func NewInstanceWithOptions(options Options) (*Instance, error) {
 		return nil, fmt.Errorf("invalid GlobalPort=%d", options.InsecureGlobalPort)
 	}
 
-	options.Logger = nilslog.NewIfNil(options.Logger)
+	if options.Logger == nil {
+		options.Logger = slog.New(slog.DiscardHandler)
+	}
 
 	// check for Mac sandbox: causes postgres to allocate a shm segment it can't delete
 	if detectMacSandbox() {

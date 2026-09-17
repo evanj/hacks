@@ -8,6 +8,18 @@ import (
 	"testing"
 )
 
+// Verifies that a nil slog.Logger does not work. This ensures this package is useful.
+func TestSlogNil(t *testing.T) {
+	defer func() {
+		if r := recover(); r == nil {
+			t.Error("expected panic calling Info on a nil slog.Logger")
+		}
+	}()
+
+	var nilLogger *slog.Logger
+	nilLogger.Info("nil slog.Logger calling Info")
+}
+
 func TestNil(t *testing.T) {
 	logger := New()
 
