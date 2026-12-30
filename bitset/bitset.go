@@ -14,7 +14,7 @@ memory unless >= ~25% of the bits are set. The bits-and-blooms implementation is
 but has similar performance to this implementation. I had to do some minor tweaks to make the
 performance the same on the M1 Max.
 
-Roaring Bitmaps: https://pkg.go.dev/github.com/RoaringBitmap/roaring
+Roaring Bitmaps: https://pkg.go.dev/github.com/RoaringBitmap/roaring/v2
 bits-and-blooms: https://pkg.go.dev/github.com/bits-and-blooms/bitset
 
 Benchmark results with Go 1.19 on an Mac M1 Max, showing that dense is faster but uses more memory.

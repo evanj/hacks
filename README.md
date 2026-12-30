@@ -4,7 +4,7 @@ I often write little throwaway tools when I am working. Occasionally, I write th
 
 ## Upgrading everything to the latest version
 
-* `go get -u -v ./...`
+* `go get -u -t -v ./...`
 * Edit `getprotoc/getprotoc.go` with the latest protoc version number.
 * Run `go run ./getprotoc --computeHashes` and copy/paste.
 * Edit `runtypescript/runtypescript.go` with the latest node LTS version number.
