@@ -15,7 +15,7 @@ import (
 	"golang.org/x/sys/unix"
 )
 
-const nodeVersion = "24.20.0"
+const nodeVersion = "26.15.1"
 const nodeURLTemplate = "https://nodejs.org/dist/v{{.Version}}/node-v{{.Version}}-{{.OS}}-{{.Arch}}.tar.xz"
 
 var goarchToNode = map[string]string{
@@ -25,9 +25,10 @@ var goarchToNode = map[string]string{
 
 // computed with sha256
 var nodeHashes = map[dltools.Platform]string{
-	{GOOS: "darwin", GOARCH: "amd64"}: "26fc30891004603d094eed11de5efcd03bbd2efbc35c177fc72648d5d7a7701b",
-	{GOOS: "darwin", GOARCH: "arm64"}: "b7bf7707070b950ba1ec5f1af3bb6de0f2b1962c5033973d94068ab021ef3014",
-	{GOOS: "linux", GOARCH: "amd64"}:  "2f2c0da162318f0de47665410c7c8c2ed3d36c8f3105de4bbc61176c70a7cbf2",
+	{GOOS: "darwin", GOARCH: "amd64"}: "ebe87985d5839d0a8e44eadaab59b7beb8c06e5f76edd492c3f00c4859311fc9",
+	{GOOS: "darwin", GOARCH: "arm64"}: "6c0bb15defe2f5ce840456c1fbb47a9e53a5783ae6a6da0014b73bb81f0d2d20",
+	{GOOS: "linux", GOARCH: "amd64"}:  "382e7f8a496c242fcfa2063d23d7904cb5b0629a6cb059e26548f047511e41ae",
+	{GOOS: "linux", GOARCH: "arm64"}:  "47740c479c839dec174bfffccda8207540211c4d33031759fa168472f2fa6420",
 }
 
 func installTypescript(fetcher *dltools.PackageFetcher, nodeDir string, logf dltools.LogFunc) error {
