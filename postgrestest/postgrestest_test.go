@@ -19,12 +19,17 @@ import (
 const connectTimeout = 100 * time.Millisecond
 
 func TestNew(t *testing.T) {
-	// Postgres requires the locale to be set. on Mac OS X this fails with:
+	// Postgres on Mac OS X without LANG can fail with:
 	// FATAL: postmaster became multithreaded during startup.
 	// HINT: Set the LC_ALL environment variable to a valid locale.
-	// This test ensures that no matter what the external LANG is set to,
-	// we set it to something reasonable
-	t.Setenv("LANG", "")
+	// This is because Mac OS X's C library can spawn threads. This test clears the LANG and LC_*
+	// environment variables, to force this to occur.
+	for _, variable := range os.Environ() {
+		name, _, _ := strings.Cut(variable, "=")
+		if strings.HasPrefix(name, "LC_") || name == langEnvVar {
+			t.Setenv(name, "")
+		}
+	}
 
 	postgresURL := New(t)
 	ctx := context.Background()
